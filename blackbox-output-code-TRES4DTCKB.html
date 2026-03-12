@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A.B. ENTERPRISES | One Stop Shop</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-color: #0a0a0a;
+            --card-bg: #161616;
+            --text-color: #ffffff;
+            --accent-color: #d4af37; /* Gold color for luxury feel */
+            --secondary-text: #b3b3b3;
+            --hover-color: #f39c12;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: rgba(10, 10, 10, 0.95);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--accent-color);
+        }
+
+        .logo span { color: var(--text-color); }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover { color: var(--accent-color); }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background-color: var(--accent-color);
+            color: #000;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1556742049-0cfed4f7a07d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--secondary-text);
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background-color: var(--accent-color);
+            color: #000;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: transform 0.3s, background 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover {
+            background-color: var(--hover-color);
+            transform: translateY(-3px);
+        }
+
+        /* --- CATEGORIES --- */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin: 4rem 0 2rem;
+            color: var(--accent-color);
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 0 5%;
+        }
+
+        .category-card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            text-align: center;
+            border-radius: 10px;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+
+        .category-card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        .category-card i {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        /* --- PRODUCTS GRID --- */
+        .products {
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.1);
+        }
+
+        .product-img {
+            height: 200px;
+            background-color: #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            font-size: 3rem;
+        }
+        
+        /* Placeholder images for demo */
+        .img-grocery { background: url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=500&q=60') center/cover; }
+        .img-phone { background: url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=60') center/cover; }
+        .img-daily { background: url('https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=500&q=60') center/cover; }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-category {
+            font-size: 0.8rem;
+            color: var(--secondary-text);
+            text-transform: uppercase;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            font-weight: bold;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .add-btn {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: var(--accent-color);
+            color: #000;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #000;
+            padding: 3rem 5%;
+            border-top: 1px solid #333;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .footer-col h3 { color: var(--accent-color); margin-bottom: 1rem; }
+        .footer-col p, .footer-col a { color: var(--secondary-text); margin-bottom: 0.5rem; display: block; }
+        .footer-col a:hover { color: var(--text-color); }
+
+        .copyright {
+            color: #555;
+            font-size: 0.9rem;
+            border-top: 1px solid #222;
+            padding-top: 1rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            nav ul { display: none; } /* Simplified for mobile demo */
+            .hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">A.B. <span>ENTERPRISES</span></div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#grocery">Grocery</a></li>
+                <li><a href="#electronics">Electronics</a></li>
+                <li><a href="#daily">Daily Use</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon" onclick="alert('Cart feature coming soon!')">
+            <i class="fas fa-shopping-cart fa-lg"></i>
+            <span class="cart-count">0</span>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Quality Products,<br>Unbeatable Prices</h1>
+        <p>Your one-stop destination for Grocery, Electronics, and Daily Essentials.</p>
+        <button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">Shop Now</button>
+    </section>
+
+    <!-- Categories -->
+    <h2 class="section-title">Shop by Category</h2>
+    <section class="categories">
+        <div class="category-card">
+            <i class="fas fa-carrot"></i>
+            <h3>Grocery</h3>
+            <p>Fresh produce and daily staples.</p>
+        </div>
+        <div class="category-card">
+            <i class="fas fa-mobile-alt"></i>
+            <h3>Electronics</h3>
+            <p>Latest phones and gadgets.</p>
+        </div>
+        <div class="category-card">
+            <i class="fas fa-broom"></i>
+            <h3>Daily Use</h3>
+            <p>Household essentials and cleaning.</p>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <h2 class="section-title" id="products">Featured Items</h2>
+    <section class="products">
+        
+        <!-- Product 1 -->
+        <div class="product-card">
+            <div class="product-img img-grocery"></div>
+            <div class="product-info">
+                <span class="product-category">Grocery</span>
+                <h3 class="product-title">Organic Rice (5kg)</h3>
+                <span class="product-price">$12.99</span>
+                <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card">
+            <div class="product-img img-phone"></div>
+            <div class="product-info">
+                <span class="product-category">Electronics</span>
+                <h3 class="product-title">Smartphone X Pro</h3>
+                <span class="product-price">$699.00</span>
+                <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card">
+            <div class="product-img img-daily"></div>
+            <div class="product-info">
+                <span class="product-category">Daily Use</span>
+                <h3 class="product-title">Cleaning Kit Set</h3>
+                <span class="product-price">$24.50</span>
+                <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card">
+            <div class="product-img img-grocery"></div>
+            <div class="product-info">
+                <span class="product-category">Grocery</span>
+                <h3 class="product-title">Premium Coffee Beans</h3>
+                <span class="product-price">$15.00</span>
+                <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>A.B. ENTERPRISES</h3>
+                <p>Providing quality goods for your daily life since 2023.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-phone"></i> +1 234 567 890</p>
+                <p><i class="fas fa-envelope"></i> support@abenterprises.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Market Street, City</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2023 A.B. ENTERPRISES. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Simple Script for Interactivity -->
+    <script>
+        let count = 0;
+        const cartCountElement = document.querySelector('.cart-count');
+
+        function addToCart() {
+            count++;
+            cartCountElement.innerText = count;
+            
+            // Simple animation feedback
+            cartCountElement.style.transform = "scale(1.5)";
+            setTimeout(() => {
+                cartCountElement
